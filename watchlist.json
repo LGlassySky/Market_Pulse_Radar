@@ -1,0 +1,82 @@
+{
+  "benchmarks": {
+    "US": [
+      {"symbol": "SPX.US", "label": "标普 500"},
+      {"symbol": "IXIC.US", "label": "纳斯达克综合指数"},
+      {"symbol": "DJI.US", "label": "道琼斯工业平均指数"},
+      {"symbol": "SPY.US", "label": "SPDR S&P 500 ETF"},
+      {"symbol": "QQQ.US", "label": "Invesco QQQ"}
+    ],
+    "HK": [
+      {"symbol": "HSI.HK", "label": "恒生指数"},
+      {"symbol": "HSTECH.HK", "label": "恒生科技指数"},
+      {"symbol": "02800.HK", "label": "盈富基金"},
+      {"symbol": "03033.HK", "label": "南方恒生科技"}
+    ],
+    "CN": [
+      {"symbol": "000001.SH", "label": "上证指数"},
+      {"symbol": "399006.SZ", "label": "创业板指"},
+      {"symbol": "000300.SH", "label": "沪深 300"},
+      {"symbol": "510300.SH", "label": "华泰柏瑞沪深 300 ETF"},
+      {"symbol": "588000.SH", "label": "华夏科创 50 ETF", "kind": "index_etf", "reference": "https://www.sse.com.cn/assortment/options/disclo/update/c/c_20260915_10832231.shtml"},
+      {"symbol": "159915.SZ", "label": "易方达创业板 ETF", "kind": "index_etf", "reference": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-08-11/52fd60bf-a827-4ebb-a46e-c7249227855e.PDF"}
+    ]
+  },
+  "etfs": [
+    {"symbol": "UPRO.US", "label": "ProShares UltraPro S&P500", "underlying": "SPY.US", "multiple": 3, "rebalance": "daily", "reference": "https://www.proshares.com/our-etfs/leveraged-and-inverse/upro"},
+    {"symbol": "SPXU.US", "label": "ProShares UltraPro Short S&P500", "underlying": "SPY.US", "multiple": -3, "rebalance": "daily", "reference": "https://www.proshares.com/our-etfs/leveraged-and-inverse/spxu"},
+    {"symbol": "SPXL.US", "label": "Direxion Daily S&P 500 Bull 3X ETF", "underlying": "SPY.US", "multiple": 3, "rebalance": "daily", "reference": "https://www.direxion.com/product/daily-sp-500-bull-bear-3x-etfs"},
+    {"symbol": "SPXS.US", "label": "Direxion Daily S&P 500 Bear 3X ETF", "underlying": "SPY.US", "multiple": -3, "rebalance": "daily", "reference": "https://www.direxion.com/product/daily-sp-500-bull-bear-3x-etfs"},
+    {"symbol": "TQQQ.US", "label": "ProShares UltraPro QQQ", "underlying": "QQQ.US", "multiple": 3, "rebalance": "daily", "reference": "https://www.proshares.com/our-etfs/leveraged-and-inverse/tqqq"},
+    {"symbol": "SQQQ.US", "label": "ProShares UltraPro Short QQQ", "underlying": "QQQ.US", "multiple": -3, "rebalance": "daily", "reference": "https://www.proshares.com/our-etfs/leveraged-and-inverse/sqqq"},
+    {"symbol": "SOXL.US", "label": "Direxion Daily Semiconductor Bull 3X ETF", "underlying": "SOXX.US", "multiple": 3, "rebalance": "daily", "reference": "https://www.direxion.com/product/daily-semiconductor-bull-bear-3x-etfs"},
+    {"symbol": "SOXS.US", "label": "Direxion Daily Semiconductor Bear 3X ETF", "underlying": "SOXX.US", "multiple": -3, "rebalance": "daily", "reference": "https://www.direxion.com/product/daily-semiconductor-bull-bear-3x-etfs"},
+    {"symbol": "YINN.US", "label": "Direxion Daily FTSE China Bull 3X ETF", "underlying": "FXI.US", "multiple": 3, "rebalance": "daily", "reference": "https://www.direxion.com/product/daily-ftse-china-bull-bear-3x-etfs"},
+    {"symbol": "YANG.US", "label": "Direxion Daily FTSE China Bear 3X ETF", "underlying": "FXI.US", "multiple": -3, "rebalance": "daily", "reference": "https://www.direxion.com/product/daily-ftse-china-bull-bear-3x-etfs"},
+    {"symbol": "TMF.US", "label": "Direxion Daily 20+ Year Treasury Bull 3X ETF", "underlying": "TLT.US", "multiple": 3, "rebalance": "daily", "reference": "https://www.direxion.com/product/daily-20-year-treasury-bull-bear-3x-etfs"},
+    {"symbol": "TMV.US", "label": "Direxion Daily 20+ Year Treasury Bear 3X ETF", "underlying": "TLT.US", "multiple": -3, "rebalance": "daily", "reference": "https://www.direxion.com/product/daily-20-year-treasury-bull-bear-3x-etfs"},
+    {"symbol": "NVDL.US", "label": "GraniteShares 2X Long NVDA Daily ETF", "underlying": "NVDA.US", "multiple": 2, "rebalance": "daily", "reference": "https://graniteshares.com/etfs/nvdl/"},
+    {"symbol": "NVDD.US", "label": "Direxion Daily NVDA Bear 1X ETF", "underlying": "NVDA.US", "multiple": -1, "rebalance": "daily", "reference": "https://www.direxion.com/product/daily-nvda-bull-and-bear-leveraged-single-stock-etfs"},
+    {"symbol": "TSLL.US", "label": "Direxion Daily TSLA Bull 2X ETF", "underlying": "TSLA.US", "multiple": 2, "rebalance": "daily", "reference": "https://www.direxion.com/product/daily-tsla-bull-and-bear-leveraged-single-stock-etfs"},
+    {"symbol": "TSLQ.US", "label": "Tradr 2X Short TSLA Daily ETF", "underlying": "TSLA.US", "multiple": -2, "rebalance": "daily", "reference": "https://www.tradretfs.com/tslq-2x-short-tsla-daily-etf"},
+    {"symbol": "07226.HK", "label": "南方东英恒生科技指数每日杠杆产品", "underlying": "03033.HK", "multiple": 2, "rebalance": "daily", "reference": "https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2020/ce_SEHK_CT_137_2020_1.pdf"},
+    {"symbol": "07552.HK", "label": "南方东英恒生科技指数每日反向产品", "underlying": "03033.HK", "multiple": -2, "rebalance": "daily", "reference": "https://www.hkex.com.hk/Market-Data/Securities-Prices/Exchange-Traded-Products/Exchange-Traded-Products-Quote?sc_lang=en&sym=7552"},
+    {"symbol": "07200.HK", "label": "南方东英恒生指数每日杠杆产品", "underlying": "02800.HK", "multiple": 2, "rebalance": "daily", "reference": "https://www.hkex.com.hk/-/media/HKEX-Market/Products/Securities/Exchange-Traded-Products/Attachment/HKEX_LnI-Performance-Simulator.pdf"},
+    {"symbol": "07500.HK", "label": "南方东英恒生指数每日反向产品", "underlying": "02800.HK", "multiple": -2, "rebalance": "daily", "reference": "https://www.hkex.com.hk/News/News-Release/2019/1905282news?sc_lang=en"}
+  ],
+  "derivatives_catalog": [
+    {"symbol": "510050.SH", "label": "上证50ETF期权", "kind": "etf_option", "exchange": "SSE", "matches": ["510050.SH", "000016.SH"], "reference": "https://www.sse.com.cn/assortment/options/disclo/update/c/c_20260915_10832231.shtml"},
+    {"symbol": "510300.SH", "label": "沪深300ETF期权", "kind": "etf_option", "exchange": "SSE", "matches": ["510300.SH", "000300.SH"], "reference": "https://www.sse.com.cn/assortment/options/disclo/update/c/c_20260915_10832231.shtml"},
+    {"symbol": "510500.SH", "label": "中证500ETF期权", "kind": "etf_option", "exchange": "SSE", "matches": ["510500.SH", "000905.SH"], "reference": "https://www.sse.com.cn/assortment/options/disclo/update/c/c_20260915_10832231.shtml"},
+    {"symbol": "588000.SH", "label": "科创50ETF期权", "kind": "etf_option", "exchange": "SSE", "matches": ["588000.SH", "000688.SH"], "reference": "https://www.sse.com.cn/assortment/options/disclo/update/c/c_20260915_10832231.shtml"},
+    {"symbol": "IO", "label": "沪深300股指期权", "kind": "index_option", "exchange": "CFFEX", "matches": ["000300.SH", "510300.SH"], "reference": "https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=100444"},
+    {"symbol": "IF", "label": "沪深300股指期货", "kind": "index_future", "exchange": "CFFEX", "matches": ["000300.SH", "510300.SH"], "reference": "https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=100444"},
+    {"symbol": "HO", "label": "上证50股指期权", "kind": "index_option", "exchange": "CFFEX", "matches": ["000016.SH", "510050.SH"], "reference": "https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=100444"},
+    {"symbol": "IH", "label": "上证50股指期货", "kind": "index_future", "exchange": "CFFEX", "matches": ["000016.SH", "510050.SH"], "reference": "https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=100444"},
+    {"symbol": "IC", "label": "中证500股指期货", "kind": "index_future", "exchange": "CFFEX", "matches": ["000905.SH", "510500.SH"], "reference": "https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=100444"},
+    {"symbol": "MO", "label": "中证1000股指期权", "kind": "index_option", "exchange": "CFFEX", "matches": ["000852.SH"], "reference": "https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=100444"},
+    {"symbol": "IM", "label": "中证1000股指期货", "kind": "index_future", "exchange": "CFFEX", "matches": ["000852.SH"], "reference": "https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=100444"},
+    {"symbol": "HSI", "label": "恒生指数期权", "kind": "index_option", "exchange": "HKEX", "matches": ["HSI.HK", "02800.HK"], "reference": "https://www.hkex.com.hk/products/listed-derivatives/equity-index/hang-seng-index-%28hsi%29/hang-seng-index-options?sc_lang=en"},
+    {"symbol": "HTI", "label": "恒生科技指数期权", "kind": "index_option", "exchange": "HKEX", "matches": ["HSTECH.HK", "03033.HK"], "reference": "https://www.hkex.com.hk/Products/Listed-Derivatives/Equity-Index/Hang-Seng-TECH-Index-Futures-and-Options/Hang-Seng-TECH-Index-Options?sc_lang=en"},
+    {"symbol": "HKEX", "label": "港交所股票期权类别目录", "kind": "stock_option_list", "exchange": "HKEX", "matches": ["HK_STOCKS"], "reference": "https://www.hkex.com.hk/Products/Listed-Derivatives/Single-Stock/Stock-Options?sc_lang=zh-CN"}
+  ],
+  "futures": [
+    {"symbol": "MES", "label": "微型标普 500 指数期货", "exchange": "CME", "currency": "USD", "multiplier": "5 USD / 点", "tier": "micro", "session": "近 23 小时连续交易", "quote_symbol": "MES=F", "matches": ["SPX.US", "SPY.US"], "reference": "https://www.cmegroup.com/markets/equities/sp/micro-e-mini-sandp-500.html"},
+    {"symbol": "ES", "label": "迷你标普 500 指数期货", "exchange": "CME", "currency": "USD", "multiplier": "50 USD / 点", "tier": "mini", "session": "近 23 小时连续交易", "quote_symbol": "ES=F", "matches": ["SPX.US", "SPY.US"], "reference": "https://www.cmegroup.com/markets/equities/sp/e-mini-sandp500.html"},
+    {"symbol": "MNQ", "label": "微型纳斯达克 100 指数期货", "exchange": "CME", "currency": "USD", "multiplier": "2 USD / 点", "tier": "micro", "session": "近 23 小时连续交易", "quote_symbol": "MNQ=F", "matches": ["IXIC.US", "QQQ.US"], "reference": "https://www.cmegroup.com/markets/equities/nasdaq/micro-e-mini-nasdaq-100.html"},
+    {"symbol": "NQ", "label": "迷你纳斯达克 100 指数期货", "exchange": "CME", "currency": "USD", "multiplier": "20 USD / 点", "tier": "mini", "session": "近 23 小时连续交易", "quote_symbol": "NQ=F", "matches": ["IXIC.US", "QQQ.US"], "reference": "https://www.cmegroup.com/markets/equities/nasdaq/e-mini-nasdaq-100.html"},
+    {"symbol": "M2K", "label": "微型罗素 2000 指数期货", "exchange": "CME", "currency": "USD", "multiplier": "5 USD / 点", "tier": "micro", "session": "近 23 小时连续交易", "quote_symbol": "M2K=F", "matches": ["IWM.US"], "reference": "https://www.cmegroup.com/markets/equities/russell/micro-e-mini-russell-2000.html"},
+    {"symbol": "ZN", "label": "10 年期美国国债期货", "exchange": "CBOT", "currency": "USD", "multiplier": "面值 100,000 USD", "tier": "standard", "session": "近 23 小时连续交易", "quote_symbol": "ZN=F", "matches": ["TLT.US"], "reference": "https://www.cmegroup.com/markets/interest-rates/us-treasury/10-year-us-treasury-note.html"},
+    {"symbol": "MGC", "label": "微型黄金期货", "exchange": "COMEX", "currency": "USD", "multiplier": "10 盎司 / 手", "tier": "micro", "session": "近 23 小时连续交易", "quote_symbol": "MGC=F", "matches": ["GLD.US"], "reference": "https://www.cmegroup.com/markets/metals/precious/e-micro-gold.html"},
+    {"symbol": "MCL", "label": "微型 WTI 原油期货", "exchange": "NYMEX", "currency": "USD", "multiplier": "100 桶 / 手", "tier": "micro", "session": "近 23 小时连续交易", "quote_symbol": "MCL=F", "matches": ["USO.US"], "reference": "https://www.cmegroup.com/markets/energy/crude-oil/micro-wti-crude-oil.html"},
+    {"symbol": "MHI", "label": "小型恒生指数期货", "exchange": "HKEX", "currency": "HKD", "multiplier": "10 HKD / 点", "tier": "mini", "session": "日盘 + T+1 夜盘", "matches": ["HSI.HK", "02800.HK"], "reference": "https://www.hkex.com.hk/Products/Listed-Derivatives/Equity-Index/Hang-Seng-Index-(HSI)/Mini-Hang-Seng-Index-Futures?sc_lang=zh-HK"},
+    {"symbol": "HSI", "label": "恒生指数期货", "exchange": "HKEX", "currency": "HKD", "multiplier": "50 HKD / 点", "tier": "standard", "session": "日盘 + T+1 夜盘", "matches": ["HSI.HK", "02800.HK"], "reference": "https://www.hkex.com.hk/Products/Listed-Derivatives/Equity-Index/Hang-Seng-Index-(HSI)/Hang-Seng-Index-Futures?sc_lang=zh-HK"},
+    {"symbol": "HTI", "label": "恒生科技指数期货", "exchange": "HKEX", "currency": "HKD", "multiplier": "50 HKD / 点", "tier": "standard", "session": "日盘 + T+1 夜盘", "matches": ["HSTECH.HK", "03033.HK"], "reference": "https://www.hkex.com.hk/Products/Listed-Derivatives/Equity-Index/Hang-Seng-TECH-Index-Futures-and-Options/Hang-Seng-TECH-Index-Futures?sc_lang=zh-HK"},
+    {"symbol": "CN", "label": "富时中国 A50 指数期货", "exchange": "SGX", "currency": "USD", "multiplier": "1 USD / 点", "tier": "mini", "session": "日盘 + 离岸夜盘（跨时区政策窗口）", "matches": ["000300.SH", "510300.SH", "000001.SH", "FXI.US"], "reference": "https://www.sgx.com/derivatives/products/chinaa50"},
+    {"symbol": "IF", "label": "沪深 300 股指期货", "exchange": "CFFEX", "currency": "CNY", "multiplier": "300 CNY / 点", "tier": "standard", "session": "A 股日盘", "matches": ["000300.SH", "510300.SH"], "reference": "https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=100444"},
+    {"symbol": "IH", "label": "上证 50 股指期货", "exchange": "CFFEX", "currency": "CNY", "multiplier": "300 CNY / 点", "tier": "standard", "session": "A 股日盘", "matches": ["000016.SH", "510050.SH"], "reference": "https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=100444"},
+    {"symbol": "IC", "label": "中证 500 股指期货", "exchange": "CFFEX", "currency": "CNY", "multiplier": "200 CNY / 点", "tier": "standard", "session": "A 股日盘", "matches": ["000905.SH", "510500.SH"], "reference": "https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=100444"},
+    {"symbol": "IM", "label": "中证 1000 股指期货", "exchange": "CFFEX", "currency": "CNY", "multiplier": "200 CNY / 点", "tier": "standard", "session": "A 股日盘", "matches": ["000852.SH"], "reference": "https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=100444"},
+    {"symbol": "T", "label": "10 年期国债期货", "exchange": "CFFEX", "currency": "CNY", "multiplier": "面值 1,000,000 CNY", "tier": "standard", "session": "国内债市日盘", "matches": ["511010.SH", "511260.SH"], "reference": "http://www.cffex.com.cn/10tf/"}
+  ]
+}

@@ -1,0 +1,30 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Local runtime state, databases & logs
+data/
+*.sqlite
+*.sqlite3
+*.db
+*.log
+
+# Secrets, credentials & local overrides (NEVER commit)
+.env
+.env.*
+!.env.example
+*token*.json
+*secret*
+*credential*
+*.pem
+*.key
+
+# Editors & OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>三市政策与消息雷达</title>
+  <link rel="stylesheet" href="static/styles.css">
+  <script type="module" src="static/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="wordmark" href="#overview"><span class="pulse-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>政策雷达</a>
+      <nav aria-label="页面导航">
+        <a href="#overview">概览</a>
+        <a href="#news">快讯</a>
+        <a href="#signals">信号</a>
+        <a href="#sources">数据源</a>
+      </nav>
+      <div class="actions">
+        <button id="sound" type="button" class="plain" aria-pressed="false">声音关</button>
+        <button id="collect" type="button" class="plain">采集</button>
+        <button id="paste" type="button" class="accent">粘贴快讯</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="overview" class="layout">
+    <section class="overview" aria-labelledby="heading">
+      <div class="hero">
+        <div>
+          <p class="overline">市场监测与模拟跟踪</p>
+          <h1 id="heading">三市政策与消息雷达</h1>
+        </div>
+        <div class="connection">
+          <span class="connection-label" id="connection" data-online="false">连接中</span>
+          <span id="updated">等待读取</span>
+        </div>
+      </div>
+      <div class="markets" id="markets" aria-label="三市大盘"></div>
+      <section class="performance" aria-labelledby="performance-title">
+        <div class="panel-heading compact">
+          <h2 id="performance-title">模拟表现</h2>
+          <button id="track" class="plain" type="button">更新跟踪</button>
+        </div>
+        <div class="metric-grid" id="metrics"></div>
+        <details class="stat-details" id="stat-details">
+          <summary>分市场和来源统计</summary>
+          <div class="breakdown" id="breakdown"></div>
+        </details>
+      </section>
+    </section>
+
+    <div class="main-grid">
+      <section class="panel" id="news" aria-labelledby="news-title">
+        <div class="panel-heading">
+          <div><h2 id="news-title">快讯</h2><p id="news-count">等待读取</p></div>
+          <label class="filter"><span class="visually-hidden">按来源筛选</span><select id="news-filter"><option value="">全部来源</option></select></label>
+        </div>
+        <div class="card-list" id="news-list"><p class="empty">正在读取快讯</p></div>
+      </section>
+      <section class="panel" id="signals" aria-labelledby="signals-title">
+        <div class="panel-heading">
+          <div><h2 id="signals-title">信号与结算</h2><p id="signal-count">等待读取</p></div>
+          <label class="filter"><span class="visually-hidden">按信号类型筛选</span><select id="signal-filter">
+            <option value="">全部信号</option><option value="live">实时信号</option><option value="replay">历史回放</option>
+            <option value="WATCH">观望</option><option value="SETTLED">已结算</option>
+          </select></label>
+        </div>
+        <div class="card-list" id="signal-list"><p class="empty">正在读取信号</p></div>
+      </section>
+    </div>
+
+    <section class="panel source-panel" id="sources" aria-labelledby="sources-title">
+      <div class="panel-heading"><div><h2 id="sources-title">数据源状态</h2><p>最近一轮采集</p></div></div>
+      <div id="source-list"><p class="empty">等待采集</p></div>
+      <ul class="system-errors" id="system-errors" hidden></ul>
+      <p id="integration-status" class="integration-status" hidden></p>
+    </section>
+  </main>
+
+  <dialog id="paste-dialog" aria-labelledby="paste-title">
+    <form id="paste-form">
+      <div class="dialog-heading">
+        <div><h2 id="paste-title">粘贴快讯</h2><p>保存标题、正文和原文链接。</p></div>
+        <button type="button" class="close" aria-label="关闭" data-close>×</button>
+      </div>
+      <label>标题<input name="title" type="text" required maxlength="300" placeholder="快讯标题"></label>
+      <label>原文链接<input name="url" type="url" maxlength="2048" placeholder="https://"></label>
+      <label>正文<textarea name="body" rows="6" maxlength="20000" placeholder="粘贴快讯正文，可以保留空行"></textarea></label>
+      <label>关联标的（选填）<input name="symbol" type="text" maxlength="24" placeholder="例如 SPY.US、02800.HK、510300.SH"></label>
+      <p class="field-error" id="paste-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" class="plain" data-close>取消</button><button class="accent" type="submit">保存</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="analyze-dialog" aria-labelledby="analyze-title">
+    <form id="analyze-form">
+      <div class="dialog-heading">
+        <div><h2 id="analyze-title">研判快讯</h2><p id="analyze-event"></p></div>
+        <button type="button" class="close" aria-label="关闭" data-close>×</button>
+      </div>
+      <label>标的代码<input name="symbol" type="text" required maxlength="24" placeholder="SPY.US"></label>
+      <label>研判模式<select name="mode"><option value="auto">自动</option><option value="rules">本地规则</option><option value="llm">模型</option></select></label>
+      <p class="mode-help" id="mode-help" hidden></p>
+      <p class="field-error" id="analyze-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" class="plain" data-close>取消</button><button class="accent" type="submit">研判</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
